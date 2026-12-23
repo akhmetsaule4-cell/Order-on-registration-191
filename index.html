@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приказ № 191 — навигатор | ЛС и МИ</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#111820;
+      --panel-2:#0f151c;
+      --line:#24303b;
+      --text:#e8eef5;
+      --muted:#9fb0c0;
+      --accent:#39c6b4;
+      --accent-2:#f3b33d;
+      --danger:#ff6b6b;
+      --ok:#5dd39e;
+      --bold:700;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:var(--bold);line-height:1.5}
+    a{color:var(--accent)}
+    .wrap{max-width:1180px;margin:0 auto;padding:16px}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .head-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;max-width:1180px;margin:0 auto}
+    .brand{font-size:16px;font-weight:800;letter-spacing:.2px}
+    .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+    .lang{display:flex;gap:6px}
+    .lang button{border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:800;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .lang button.active{border-color:var(--accent);color:var(--accent)}
+    nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;max-width:1180px;margin:0 auto}
+    nav.tabs button{border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-weight:800;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;border-bottom:none}
+    nav.tabs button.active{background:var(--panel);border-color:var(--accent);color:var(--accent)}
+    .tab{display:none;padding:18px 0 40px}
+    .tab.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .card h2,.card h3{margin:0 0 10px}
+    .kpi{background:linear-gradient(180deg,#0f1a1e,#0c1218);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .kpi .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .kpi .value{font-size:20px;font-weight:800;color:var(--accent);margin-top:4px}
+    .warn{border-left:5px solid var(--accent-2)}
+    .danger{border-left:5px solid var(--danger)}
+    .ok{border-left:5px solid var(--ok)}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+    th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+    th{background:#0e1a22;color:#d7e6f0;font-weight:800}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:#0c141b;color:var(--muted);margin:2px 4px 2px 0}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+    .calc-row label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:180px;flex:1}
+    select,input[type=number]{background:#0c141b;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;font-weight:700;font-size:14px}
+    .result{background:#0c1a18;border:1px solid var(--accent);border-radius:12px;padding:14px;margin-top:12px}
+    .result .big{font-size:24px;color:var(--accent);font-weight:800}
+    .muted{color:var(--muted);font-weight:600}
+    .small{font-size:12px}
+    .contact{position:fixed;right:16px;bottom:16px;z-index:50;background:#0f1a1e;border:1px solid var(--accent);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+    .contact svg{width:28px;height:28px;fill:var(--accent)}
+    .contact:hover{border-color:#fff}
+    footer{border-top:1px solid var(--line);padding:20px 16px;color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+    @media(max-width:860px){
+      .two-col,.three-col{grid-template-columns:1fr}
+      .brand{font-size:14px}
+      nav.tabs button{flex:1 1 auto;text-align:center;font-size:13px}
+      .kpi .value{font-size:18px}
+    }
+    @media(max-width:520px){
+      .wrap{padding:10px}
+      .card{padding:13px}
+      th,td{font-size:12px;padding:8px}
+      .calc-row label{min-width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      Приказ № 191 · 11.12.2026
+      <small>ЛС · МИ · цены · КНФ</small>
+    </div>
+    <div class="lang">
+      <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+      <button id="btn-kz" onclick="setLang('kz')">KZ</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="active" onclick="showTab('home')"><span data-ru="Главная" data-kz="Басты бет">Главная</span></button>
+  <button data-tab="ls" onclick="showTab('ls')"><span data-ru="ЛС" data-kz="ДЗ">ЛС</span></button>
+  <button data-tab="mi" onclick="showTab('mi')"><span data-ru="МИ" data-kz="МБ">МИ</span></button>
+  <button data-tab="compare" onclick="showTab('compare')"><span data-ru="Сравнение" data-kz="Салыстыру">Сравнение</span></button>
+  <button data-tab="calc" onclick="showTab('calc')"><span data-ru="Калькулятор" data-kz="Калькулятор">Калькулятор</span></button>
+  <button data-tab="nav" onclick="showTab('nav')"><span data-ru="Навигатор" data-kz="Навигатор">Навигатор</span></button>
+</nav>
+
+<div class="wrap">
+
+  <!-- ГЛАВНАЯ -->
+  <section id="home" class="tab active">
+    <div class="grid">
+      <div class="card" style="grid-column:span 12">
+        <h2 data-ru="Приказ Министра здравоохранения РК № 191" data-kz="ҚР Денсаулық сақтау министрінің № 191 бұйрығы">Приказ Министра здравоохранения РК № 191</h2>
+        <p class="muted" data-ru="Об утверждении Правил экспертизы, государственной регистрации, перерегистрации ЛС и МИ, внесения изменений в регистрационное досье и цену производителя, а также формирования КНФ." data-kz="ДЗ және МБ сараптамасы, мемлекеттік тіркеу, қайта тіркеу, тіркеу ісіне және өндіруші бағасына өзгерістер енгізу, сондай-ақ ҰҰДФ қалыптастыру қағидаларын бекіту туралы.">Об утверждении Правил экспертизы, государственной регистрации, перерегистрации ЛС и МИ, внесения изменений в регистрационное досье и цену производителя, а также формирования КНФ.</p>
+      </div>
+
+      <div class="kpi" style="grid-column:span 3"><div class="label" data-ru="Дата приказа" data-kz="Бұйрық күні">Дата приказа</div><div class="value">11.12.2026</div></div>
+      <div class="kpi" style="grid-column:span 3"><div class="label" data-ru="Рег. в Минюсте" data-kz="Әділетте тірк.">Рег. в Минюсте</div><div class="value">14.12.2026<br>№ 40626</div></div>
+      <div class="kpi" style="grid-column:span 3"><div class="label" data-ru="Опубл." data-kz="Жариял.">Опубл.</div><div class="value">21.12.2026</div></div>
+      <div class="kpi" style="grid-column:span 3"><div class="label" data-ru="Вступление" data-kz="Күшіне ену">Вступление</div><div class="value">31.12.2026</div></div>
+
+      <div class="card warn" style="grid-column:span 12">
+        <h3 data-ru="Самое важное" data-kz="Ең маңыздысы">Самое важное</h3>
+        <ul>
+          <li data-ru="10 приказов Минздрава признаны утратившими силу, включая № ҚР ДСМ-10 и № ҚР ДСМ-16." data-kz="Денсаулық сақтау министрлігінің 10 бұйрығы күшін жойды, оның ішінде № ҚР ДСМ-10 және № ҚР ДСМ-16.">10 приказов Минздрава признаны утратившими силу, включая № ҚР ДСМ-10 и № ҚР ДСМ-16.</li>
+          <li data-ru="Экспертиза, регистрация, перерегистрация, изменения в досье и цене производителя, КНФ — в одном нормативном акте." data-kz="Сараптама, тіркеу, қайта тіркеу, іс құжаттары мен өндіруші бағасына өзгерістер, ҰҰДФ — бір нормативтік актіде.">Экспертиза, регистрация, перерегистрация, изменения в досье и цене производителя, КНФ — в одном нормативном акте.</li>
+          <li data-ru="Принцип «единого окна»: композитная услуга, общий срок — до 100 рабочих дней без учёта экспертиз, инспекций и лабораторных испытаний." data-kz="«Бір терезе» қағидаты: композиттік қызмет, жалпы мерзім — сараптамалар, инспекциялар және зертханалық сынақтарды есепке алмағанда 100 жұмыс күніне дейін.">Принцип «единого окна»: композитная услуга, общий срок — до 100 рабочих дней без учёта экспертиз, инспекций и лабораторных испытаний.</li>
+          <li data-ru="Приказ вводится в действие по истечении 10 календарных дней после первого официального опубликования." data-kz="Бұйрық алғашқы ресми жарияланғаннан кейін 10 күнтізбелік күн өткен соң күшіне енеді.">Приказ вводится в действие по истечении 10 календарных дней после первого официального опубликования.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="grid-column:span 6">
+        <h3 data-ru="Что регулирует приказ" data-kz="Бұйрық нені реттейді">Что регулирует приказ</h3>
+        <p data-ru="Экспертизу, государственную регистрацию и перерегистрацию лекарственных средств и медицинских изделий; внесение изменений в регистрационное досье; регистрацию и изменение цены производителя; формирование Казахстанского национального лекарственного формуляра." data-kz="Дәрілік заттар мен медициналық бұйымдардың сараптамасы, мемлекеттік тіркелуі және қайта тіркелуі; тіркеу ісі құжаттарына өзгерістер енгізу; өндіруші бағасын тіркеу және өзгерту; Қазақстандық ұлттық дәрілік формулярды қалыптастыру.">Экспертизу, государственную регистрацию и перерегистрацию лекарственных средств и медицинских изделий; внесение изменений в регистрационное досье; регистрацию и изменение цены производителя; формирование Казахстанского национального лекарственного формуляра.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3 data-ru="Для кого" data-kz="Кімге арналған">Для кого</h3>
+        <p data-ru="Заявители, производители ЛС и МИ, держатели регистрационных удостоверений, государственная экспертная организация, Комитет фармации." data-kz="Өтініш берушілер, ДЗ және МБ өндірушілері, тіркеу куәлігін ұстаушылар, мемлекеттік сараптама ұйымы, Фармация комитеті.">Заявители, производители ЛС и МИ, держатели регистрационных удостоверений, государственная экспертная организация, Комитет фармации.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЛС -->
+  <section id="ls" class="tab">
+    <div class="card">
+      <h2 data-ru="Лекарственные средства (ЛС)" data-kz="Дәрілік заттар (ДЗ)">Лекарственные средства (ЛС)</h2>
+      <p class="muted" data-ru="Ключевые сроки экспертизы по приказу № 191. Сроки указаны в календарных днях, если не указано иное." data-kz="№ 191 бұйрығы бойынша сараптаманың негізгі мерзімдері. Мерзімдер күнтізбелік күндермен көрсетілген, өзгеше көрсетілмесе.">Ключевые сроки экспертизы по приказу № 191. Сроки указаны в календарных днях, если не указано иное.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Процедура" data-kz="Рәсім">Процедура</th>
+              <th data-ru="Общий срок" data-kz="Жалпы мерзім">Общий срок</th>
+              <th data-ru="Этапы" data-kz="Кезеңдер">Этапы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-ru="Государственная регистрация ЛС" data-kz="ДЗ мемлекеттік тіркеу">Государственная регистрация ЛС</td>
+              <td><strong data-ru="210 календарных дней" data-kz="210 күнтізбелік күн">210 календарных дней</strong></td>
+              <td data-ru="Начальная экспертиза — 30; специализированная — 90; лабораторные испытания — 70; заключение — 20." data-kz="Бастапқы сараптама — 30; мамандандырылған — 90; зертханалық сынақтар — 70; қорытынды — 20.">Начальная экспертиза — 30; специализированная — 90; лабораторные испытания — 70; заключение — 20.</td>
+            </tr>
+            <tr>
+              <td data-ru="Перерегистрация ЛС" data-kz="ДЗ қайта тіркеу">Перерегистрация ЛС</td>
+              <td><strong data-ru="120 календарных дней" data-kz="120 күнтізбелік күн">120 календарных дней</strong></td>
+              <td data-ru="Начальная — 20; специализированная — 90; заключение — 10." data-kz="Бастапқы — 20; мамандандырылған — 90; қорытынды — 10.">Начальная — 20; специализированная — 90; заключение — 10.</td>
+            </tr>
+            <tr>
+              <td data-ru="Изменения типа IБ / II с лабораторными испытаниями" data-kz="IБ / II типті өзгерістер зертханалық сынақтармен">Изменения типа IБ / II с лабораторными испытаниями</td>
+              <td><strong data-ru="90 календарных дней" data-kz="90 күнтізбелік күн">90 календарных дней</strong></td>
+              <td data-ru="Начальная — 15; специализированная — 65; заключение — 10." data-kz="Бастапқы — 15; мамандандырылған — 65; қорытынды — 10.">Начальная — 15; специализированная — 65; заключение — 10.</td>
+            </tr>
+            <tr>
+              <td data-ru="Изменения типа IБ / II без лабораторных испытаний" data-kz="IБ / II типті өзгерістер зертханалық сынақсыз">Изменения типа IБ / II без лабораторных испытаний</td>
+              <td><strong data-ru="60 календарных дней" data-kz="60 күнтізбелік күн">60 календарных дней</strong></td>
+              <td data-ru="Начальная — 10; специализированная — 40; заключение — 10." data-kz="Бастапқы — 10; мамандандырылған — 40; қорытынды — 10.">Начальная — 10; специализированная — 40; заключение — 10.</td>
+            </tr>
+            <tr>
+              <td data-ru="Ускоренная экспертиза ЛС" data-kz="Жеделдетілген ДЗ сараптамасы">Ускоренная экспертиза ЛС</td>
+              <td><strong data-ru="до 120 календарных дней" data-kz="120 күнтізбелік күнге дейін">до 120 календарных дней</strong></td>
+              <td class="muted" data-ru="Применяется в установленных случаях; срок не включает отдельные этапы." data-kz="Белгіленген жағдайларда қолданылады; мерзім жекелеген кезеңдерді қамтымайды.">Применяется в установленных случаях; срок не включает отдельные этапы.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card ok" style="margin-top:14px">
+        <h3 data-ru="Что нового для ЛС" data-kz="ДЗ үшін жаңалық">Что нового для ЛС</h3>
+        <ul>
+          <li data-ru="Единые правила экспертизы и регистрации вместо двух отдельных приказов." data-kz="Екі жеке бұйрықтың орнына сараптама мен тіркеудің бірыңғай қағидалары.">Единые правила экспертизы и регистрации вместо двух отдельных приказов.</li>
+          <li data-ru="Композитная услуга: можно одновременно подать на экспертизу, регистрацию, перерегистрацию, изменения в досье и цену." data-kz="Композиттік қызмет: сараптамаға, тіркеуге, қайта тіркеуге, іс құжаттары мен бағаға өзгерістерге бір мезгілде өтініш беруге болады.">Композитная услуга: можно одновременно подать на экспертизу, регистрацию, перерегистрацию, изменения в досье и цену.</li>
+          <li data-ru="Результаты — в личный кабинет заявителя в электронном виде." data-kz="Нәтижелер — өтініш берушінің жеке кабинетіне электронды түрде.">Результаты — в личный кабинет заявителя в электронном виде.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- МИ -->
+  <section id="mi" class="tab">
+    <div class="card">
+      <h2 data-ru="Медицинские изделия (МИ)" data-kz="Медициналық бұйымдар (МБ)">Медицинские изделия (МИ)</h2>
+      <p class="muted" data-ru="МИ делятся на изделия медицинского назначения и медицинскую технику. Сроки экспертизы зависят от класса потенциального риска." data-kz="МБ медициналық мақсаттағы бұйымдар және медициналық техника болып бөлінеді. Сараптама мерзімдері әлеуетті тәуекел сыныбына байланысты.">МИ делятся на изделия медицинского назначения и медицинскую технику. Сроки экспертизы зависят от класса потенциального риска.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 data-ru="Изделия медицинского назначения" data-kz="Медициналық мақсаттағы бұйымдар">Изделия медицинского назначения</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th data-ru="Класс" data-kz="Сынып">Класс</th><th data-ru="Срок (рабочие дни)" data-kz="Мерзім (жұмыс күндері)">Срок (рабочие дни)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1 / 2а</td><td><strong>до 70</strong></td></tr>
+                <tr><td>2б / 3</td><td><strong>до 110</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-ru="Медицинская техника" data-kz="Медициналық техника">Медицинская техника</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th data-ru="Класс" data-kz="Сынып">Класс</th><th data-ru="Срок (рабочие дни)" data-kz="Мерзім (жұмыс күндері)">Срок (рабочие дни)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1 / 2а</td><td><strong>до 70</strong></td></tr>
+                <tr><td>2б / 3</td><td><strong>до 110</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Этап экспертизы МИ" data-kz="МБ сараптама кезеңі">Этап экспертизы МИ</th>
+              <th data-ru="Класс 1 / 2а" data-kz="1 / 2а сыныбы">Класс 1 / 2а</th>
+              <th data-ru="Класс 2б / 3" data-kz="2б / 3 сыныбы">Класс 2б / 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-ru="Начальная экспертиза" data-kz="Бастапқы сараптама">Начальная экспертиза</td><td>10</td><td>10</td></tr>
+            <tr><td data-ru="Специализированная экспертиза" data-kz="Мамандандырылған сараптама">Специализированная экспертиза</td><td>30</td><td>50</td></tr>
+            <tr><td data-ru="Лабораторные испытания" data-kz="Зертханалық сынақтар">Лабораторные испытания</td><td>20</td><td>30</td></tr>
+            <tr><td data-ru="Заключение" data-kz="Қорытынды">Заключение</td><td>10</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card warn" style="margin-top:14px">
+        <h3 data-ru="Важно" data-kz="Маңызды">Важно</h3>
+        <p data-ru="Для МИ классов 2б и 3 с повышенной/высокой степенью риска срок экспертизы больше. Инспекция медицинского изделия проводится в порядке, установленном отдельным приказом." data-kz="2б және 3 сыныптағы жоғары тәуекелді МБ үшін сараптама мерзімі ұзағырақ. Медициналық бұйым инспекциясы жеке бұйрықпен белгіленген тәртіппен жүргізіледі.">Для МИ классов 2б и 3 с повышенной/высокой степенью риска срок экспертизы больше. Инспекция медицинского изделия проводится в порядке, установленном отдельным приказом.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СРАВНЕНИЕ -->
+  <section id="compare" class="tab">
+    <div class="card">
+      <h2 data-ru="Что изменилось: было / стало" data-kz="Не өзгерді: бұрын / қазір">Что изменилось: было / стало</h2>
+      <p class="muted" data-ru="Сравнение с ранее действовавшими приказами № ҚР ДСМ-10 и № ҚР ДСМ-16, которые утратили силу с введением № 191." data-kz="№ 191 күшіне енуімен күшін жойған бұрынғы № ҚР ДСМ-10 және № ҚР ДСМ-16 бұйрықтарымен салыстыру.">Сравнение с ранее действовавшими приказами № ҚР ДСМ-10 и № ҚР ДСМ-16, которые утратили силу с введением № 191.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Параметр" data-kz="Параметр">Параметр</th>
+              <th data-ru="Было (до № 191)" data-kz="Бұрын (№ 191 дейін)">Было (до № 191)</th>
+              <th data-ru="Стало (№ 191)" data-kz="Қазір (№ 191)">Стало (№ 191)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-ru="Нормативная база" data-kz="Нормативтік база">Нормативная база</td>
+              <td data-ru="Два отдельных приказа: № ҚР ДСМ-10 (экспертиза) и № ҚР ДСМ-16 (регистрация)." data-kz="Екі жеке бұйрық: № ҚР ДСМ-10 (сараптама) және № ҚР ДСМ-16 (тіркеу).">Два отдельных приказа: № ҚР ДСМ-10 (экспертиза) и № ҚР ДСМ-16 (регистрация).</td>
+              <td data-ru="Один приказ № 191: экспертиза, регистрация, перерегистрация, изменения в досье, цена, КНФ." data-kz="Бір бұйрық № 191: сараптама, тіркеу, қайта тіркеу, іс құжаттарына өзгерістер, баға, ҰҰДФ.">Один приказ № 191: экспертиза, регистрация, перерегистрация, изменения в досье, цена, КНФ.</td>
+            </tr>
+            <tr>
+              <td data-ru="Подача документов" data-kz="Құжаттарды тапсыру">Подача документов</td>
+              <td data-ru="Раздельные процедуры по разным приказам." data-kz="Әртүрлі бұйрықтар бойынша бөлек рәсімдер.">Раздельные процедуры по разным приказам.</td>
+              <td data-ru="Композитная услуга по принципу «единого окна»: можно выбрать одну или несколько услуг одновременно." data-kz="«Бір терезе» қағидаты бойынша композиттік қызмет: бір немесе бірнеше қызметті бір мезгілде таңдауға болады.">Композитная услуга по принципу «единого окна»: можно выбрать одну или несколько услуг одновременно.</td>
+            </tr>
+            <tr>
+              <td data-ru="Общий срок услуги" data-kz="Қызметтің жалпы мерзімі">Общий срок услуги</td>
+              <td data-ru="Не был унифицирован." data-kz="Бірыңғайланбаған.">Не был унифицирован.</td>
+              <td data-ru="До 100 рабочих дней без учёта экспертиз, инспекций и лабораторных испытаний." data-kz="Сараптамалар, инспекциялар және зертханалық сынақтарды есепке алмағанда 100 жұмыс күніне дейін.">До 100 рабочих дней без учёта экспертиз, инспекций и лабораторных испытаний.</td>
+            </tr>
+            <tr>
+              <td data-ru="Сроки экспертизы ЛС" data-kz="ДЗ сараптама мерзімдері">Сроки экспертизы ЛС</td>
+              <td data-ru="Регулировались № ҚР ДСМ-10 отдельно." data-kz="№ ҚР ДСМ-10-де бөлек реттелген.">Регулировались № ҚР ДСМ-10 отдельно.</td>
+              <td data-ru="Включены в № 191: регистрация — 210 к.д., перерегистрация — 120 к.д., изменения — 90/60 к.д." data-kz="№ 191-ге енгізілген: тіркеу — 210 к.к., қайта тіркеу — 120 к.к., өзгерістер — 90/60 к.к.">Включены в № 191: регистрация — 210 к.д., перерегистрация — 120 к.д., изменения — 90/60 к.д.</td>
+            </tr>
+            <tr>
+              <td data-ru="Сроки экспертизы МИ" data-kz="МБ сараптама мерзімдері">Сроки экспертизы МИ</td>
+              <td data-ru="Регулировались № ҚР ДСМ-10 отдельно." data-kz="№ ҚР ДСМ-10-де бөлек реттелген.">Регулировались № ҚР ДСМ-10 отдельно.</td>
+              <td data-ru="Включены в № 191: класс 1/2а — 70 р.д., класс 2б/3 — 110 р.д." data-kz="№ 191-ге енгізілген: 1/2а сыныбы — 70 ж.к., 2б/3 сыныбы — 110 ж.к.">Включены в № 191: класс 1/2а — 70 р.д., класс 2б/3 — 110 р.д.</td>
+            </tr>
+            <tr>
+              <td data-ru="Регистрация цены производителя" data-kz="Өндіруші бағасын тіркеу">Регистрация цены производителя</td>
+              <td data-ru="Отдельное регулирование." data-kz="Бөлек реттеу.">Отдельное регулирование.</td>
+              <td data-ru="Включена в № 191 как часть композитной услуги." data-kz="№ 191-ге композиттік қызметтің бөлігі ретінде енгізілген.">Включена в № 191 как часть композитной услуги.</td>
+            </tr>
+            <tr>
+              <td data-ru="КНФ" data-kz="ҰҰДФ">КНФ</td>
+              <td data-ru="Формирование регулировалось отдельными актами." data-kz="Қалыптастыру жеке актілермен реттелген.">Формирование регулировалось отдельными актами.</td>
+              <td data-ru="Правила формирования КНФ включены в № 191." data-kz="ҰҰДФ қалыптастыру қағидалары № 191-ге енгізілген.">Правила формирования КНФ включены в № 191.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <section id="calc" class="tab">
+    <div class="card">
+      <h2 data-ru="Калькулятор сроков" data-kz="Мерзімдер калькуляторы">Калькулятор сроков</h2>
+      <p class="muted" data-ru="Выберите категорию и процедуру — калькулятор покажет общий срок по приказу № 191. Сроки в календарных или рабочих днях, как указано в правилах." data-kz="Санат пен рәсімді таңдаңыз — калькулятор № 191 бұйрығы бойынша жалпы мерзімді көрсетеді. Мерзімдер қағидаларда көрсетілгендей күнтізбелік немесе жұмыс күндерімен.">Выберите категорию и процедуру — калькулятор покажет общий срок по приказу № 191. Сроки в календарных или рабочих днях, как указано в правилах.</p>
+
+      <div class="calc-row">
+        <label>Категория
+          <select id="calc-cat" onchange="updateProcedures()">
+            <option value="ls">Лекарственные средства</option>
+            <option value="mi">Медицинские изделия</option>
+          </select>
+        </label>
+        <label>Процедура
+          <select id="calc-proc"></select>
+        </label>
+      </div>
+
+      <div class="result" id="calc-result">
+        <div class="muted small">Выберите процедуру</div>
+        <div class="big" id="calc-days">—</div>
+        <div class="muted small" id="calc-note"></div>
+      </div>
+
+      <div class="card warn" style="margin-top:14px">
+        <p class="small" data-ru="Калькулятор показывает сроки экспертизы/оказания услуги по правилам № 191. В общий срок композитной услуги (до 100 рабочих дней) не включаются сроки экспертиз, инспекций, лабораторных испытаний и устранения замечаний." data-kz="Калькулятор № 191 қағидалары бойынша сараптама/қызмет көрсету мерзімдерін көрсетеді. Композиттік қызметтің жалпы мерзіміне (100 жұмыс күніне дейін) сараптамалар, инспекциялар, зертханалық сынақтар және ескертулерді жою мерзімдері кірмейді.">Калькулятор показывает сроки экспертизы/оказания услуги по правилам № 191. В общий срок композитной услуги (до 100 рабочих дней) не включаются сроки экспертиз, инспекций, лабораторных испытаний и устранения замечаний.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАВИГАТОР -->
+  <section id="nav" class="tab">
+    <div class="card">
+      <h2 data-ru="Навигатор по приказу № 191" data-kz="№ 191 бұйрығы бойынша навигатор">Навигатор по приказу № 191</h2>
+      <div class="three-col">
+        <div class="card ok">
+          <h3 data-ru="Шаг 1. Определите категорию" data-kz="1-қадам. Санатты анықтаңыз">Шаг 1. Определите категорию</h3>
+          <p data-ru="ЛС или МИ. Для МИ уточните: изделие медицинского назначения или медицинская техника, и класс риска (1, 2а, 2б, 3)." data-kz="ДЗ немесе МБ. МБ үшін нақтылаңыз: медициналық мақсаттағы бұйым немесе медициналық техника және тәуекел сыныбы (1, 2а, 2б, 3).">ЛС или МИ. Для МИ уточните: изделие медицинского назначения или медицинская техника, и класс риска (1, 2а, 2б, 3).</p>
+        </div>
+        <div class="card ok">
+          <h3 data-ru="Шаг 2. Выберите процедуру" data-kz="2-қадам. Рәсімді таңдаңыз">Шаг 2. Выберите процедуру</h3>
+          <p data-ru="Регистрация, перерегистрация, изменения в досье, регистрация цены или КНФ. Можно комбинировать в рамках композитной услуги." data-kz="Тіркеу, қайта тіркеу, іс құжаттарына өзгерістер, бағаны тіркеу немесе ҰҰДФ. Композиттік қызмет шеңберінде біріктіруге болады.">Регистрация, перерегистрация, изменения в досье, регистрация цены или КНФ. Можно комбинировать в рамках композитной услуги.</p>
+        </div>
+        <div class="card ok">
+          <h3 data-ru="Шаг 3. Проверьте срок" data-kz="3-қадам. Мерзімді тексеріңіз">Шаг 3. Проверьте срок</h3>
+          <p data-ru="Используйте калькулятор выше. Помните: общий срок композитной услуги — до 100 рабочих дней, но экспертизы и испытания идут сверх него." data-kz="Жоғарыдағы калькуляторды пайдаланыңыз. Есіңізде болсын: композиттік қызметтің жалпы мерзімі — 100 жұмыс күніне дейін, бірақ сараптамалар мен сынақтар одан бөлек жүреді.">Используйте калькулятор выше. Помните: общий срок композитной услуги — до 100 рабочих дней, но экспертизы и испытания идут сверх него.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead>
+            <tr><th data-ru="Что подаёте" data-kz="Не тапсырасыз">Что подаёте</th><th data-ru="Куда / как" data-kz="Қайда / қалай">Куда / как</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-ru="Заявление на композитную услугу" data-kz="Композиттік қызметке өтініш">Заявление на композитную услугу</td><td data-ru="Через цифровую систему уполномоченного органа, с ЭЦП" data-kz="Уәкілетті органның цифрлық жүйесі арқылы, ЭЦҚ-мен">Через цифровую систему уполномоченного органа, с ЭЦП</td></tr>
+            <tr><td data-ru="Документы на экспертизу / регистрацию / цену / КНФ" data-kz="Сараптамаға / тіркеуге / бағаға / ҰҰДФ құжаттары">Документы на экспертизу / регистрацию / цену / КНФ</td><td data-ru="В электронном виде, в личном кабинете" data-kz="Электронды түрде, жеке кабинетте">В электронном виде, в личном кабинете</td></tr>
+            <tr><td data-ru="Результат" data-kz="Нәтиже">Результат</td><td data-ru="Заключение / регистрационное удостоверение / решение — в личный кабинет" data-kz="Қорытынды / тіркеу куәлігі / шешім — жеке кабинетке">Заключение / регистрационное удостоверение / решение — в личный кабинет</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div data-ru="Не является официальным разъяснением. Источник: приказ Министра здравоохранения РК № 191 от 11.12.2026, рег. № 40626." data-kz="Ресми түсіндірме болып табылмайды. Дереккөз: ҚР Денсаулық сақтау министрінің 11.12.2026 № 191 бұйрығы, тірк. № 40626.">Не является официальным разъяснением. Источник: приказ Министра здравоохранения РК № 191 от 11.12.2026, рег. № 40626.</div>
+  <div style="margin-top:8px">
+    <span data-ru="Лендинг / обучающие программы — WhatsApp:" data-kz="Лендинг / оқыту бағдарламалары — WhatsApp:">Лендинг / обучающие программы — WhatsApp:</span>
+    <a href="https://wa.me/77777717707" target="_blank" rel="noopener">+7 777 771 77 07</a>
+  </div>
+</footer>
+
+<a class="contact" href="https://wa.me/77777717707" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.9 11.9 0 0 0 3.6 20.4L2 22l1.7-1.6A11.9 11.9 0 0 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8 8 0 1 1 12 20zm4.6-5.9c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.4-1.8-.1-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+  const DATA = {
+    ls: {
+      reg: { label: 'Государственная регистрация ЛС', days: '210 календарных дней', note: 'Начальная 30 + специализированная 90 + лабораторные 70 + заключение 20' },
+      rereg: { label: 'Перерегистрация ЛС', days: '120 календарных дней', note: 'Начальная 20 + специализированная 90 + заключение 10' },
+      chg_lab: { label: 'Изменения типа IБ/II с лабораторными испытаниями', days: '90 календарных дней', note: 'Начальная 15 + специализированная 65 + заключение 10' },
+      chg_nolab: { label: 'Изменения типа IБ/II без лабораторных испытаний', days: '60 календарных дней', note: 'Начальная 10 + специализированная 40 + заключение 10' },
+      fast: { label: 'Ускоренная экспертиза ЛС', days: 'до 120 календарных дней', note: 'Применяется в установленных случаях' }
+    },
+    mi: {
+      class1_2a: { label: 'МИ класса 1 / 2а (изделия мед. назначения и мед. техника)', days: 'до 70 рабочих дней', note: 'Начальная 10 + специализированная 30 + лабораторные 20 + заключение 10' },
+      class2b_3: { label: 'МИ класса 2б / 3 (изделия мед. назначения и мед. техника)', days: 'до 110 рабочих дней', note: 'Начальная 10 + специализированная 50 + лабораторные 30 + заключение 10' }
+    }
+  };
+
+  function updateProcedures(){
+    const cat = document.getElementById('calc-cat').value;
+    const proc = document.getElementById('calc-proc');
+    proc.innerHTML = '';
+    Object.keys(DATA[cat]).forEach(k=>{
+      const o = document.createElement('option');
+      o.value = k;
+      o.textContent = DATA[cat][k].label;
+      proc.appendChild(o);
+    });
+    calc();
+  }
+
+  function calc(){
+    const cat = document.getElementById('calc-cat').value;
+    const key = document.getElementById('calc-proc').value;
+    const item = DATA[cat][key];
+    if(!item) return;
+    document.getElementById('calc-days').textContent = item.days;
+    document.getElementById('calc-note').textContent = item.note;
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    updateProcedures();
+    document.getElementById('calc-proc').addEventListener('change', calc);
+  });
+
+  function showTab(id){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    const btn = document.querySelector(`nav.tabs button[data-tab="${id}"]`);
+    if(btn) btn.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  let lang = 'ru';
+  function setLang(l){
+    lang = l;
+    document.getElementById('btn-ru').classList.toggle('active', l==='ru');
+    document.getElementById('btn-kz').classList.toggle('active', l==='kz');
+    document.querySelectorAll('[data-ru]').forEach(el=>{
+      const val = el.getAttribute('data-'+l);
+      if(val) el.textContent = val;
+    });
+    // placeholder для select-категорий
+    const cat = document.getElementById('calc-cat');
+    if(cat){
+      cat.options[0].textContent = l==='ru' ? 'Лекарственные средства' : 'Дәрілік заттар';
+      cat.options[1].textContent = l==='ru' ? 'Медицинские изделия' : 'Медициналық бұйымдар';
+    }
+    updateProcedures();
+  }
+</script>
+</body>
+</html>
